@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testar Webhook Boas-Vindas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-entrada {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-entrada:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-saida {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-saida:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .result.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        .result pre {
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border: 2px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .info-box h3 {
+            color: #0c4a6e;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #0c4a6e;
+            font-size: 13px;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Testar Webhook Boas-Vindas</h1>
+        <p class="subtitle">Simule a entrada ou saída de um membro do grupo</p>
+
+        <div class="form-group">
+            <label for="grupoId">ID do Grupo *</label>
+            <input type="text" id="grupoId" placeholder="120363593018445814@g.us" required>
+        </div>
+
+        <div class="form-group">
+            <label for="membroNumero">Número do Membro *</label>
+            <input type="text" id="membroNumero" placeholder="5511999999999" required>
+        </div>
+
+        <div class="form-group">
+            <label for="membroNome">Nome do Membro *</label>
+            <input type="text" id="membroNome" placeholder="João Silva" required>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-entrada" onclick="testarEntrada()">
+                👋 Testar Entrada
+            </button>
+            <button class="btn-saida" onclick="testarSaida()">
+                🚪 Testar Saída
+            </button>
+        </div>
+
+        <div id="result" class="result"></div>
+
+        <div class="info-box">
+            <h3>ℹ️ Instruções</h3>
+            <ul>
+                <li>Use o <strong>ID real</strong> de um grupo que você configurou</li>
+                <li>Use um <strong>número válido</strong> de WhatsApp (com código do país)</li>
+                <li>Verifique os <strong>logs do backend</strong> após clicar</li>
+                <li>O membro receberá a mensagem no privado (se configurado)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        async function testarWebhook(evento) {
+            const grupoId = document.getElementById('grupoId').value.trim();
+            const membroNumero = document.getElementById('membroNumero').value.trim();
+            const membroNome = document.getElementById('membroNome').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            if (!grupoId || !membroNumero || !membroNome) {
+                mostrarResultado('error', 'Preencha todos os campos!');
+                return;
+            }
+
+            const payload = {
+                event: evento,
+                groupId: grupoId,
+                memberNumber: membroNumero,
+                memberName: membroNome
+            };
+
+            try {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result';
+                resultDiv.innerHTML = '⏳ Enviando...';
+
+                const response = await fetch('http://localhost:3001/webhook/novo-membro', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    mostrarResultado('success', 
+                        `✅ ${data.message}\n\nVerifique os logs do backend e o WhatsApp do membro!`,
+                        payload
+                    );
+                } else {
+                    mostrarResultado('error', 
+                        `❌ Erro: ${data.error || 'Erro desconhecido'}`,
+                        payload
+                    );
+                }
+            } catch (error) {
+                mostrarResultado('error', 
+                    `❌ Erro de conexão: ${error.message}\n\nCertifique-se de que o backend está rodando em http://localhost:3001`,
+                    payload
+                );
+            }
+        }
+
+        function testarEntrada() {
+            testarWebhook('group.participant.add');
+        }
+
+        function testarSaida() {
+            testarWebhook('group.participant.remove');
+        }
+
+        function mostrarResultado(tipo, mensagem, payload) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.className = `result ${tipo}`;
+            
+            let html = `<strong>${mensagem}</strong>`;
+            
+            if (payload) {
+                html += `<pre>${JSON.stringify(payload, null, 2)}</pre>`;
+            }
+            
+            resultDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

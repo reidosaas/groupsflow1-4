@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico - Boas-Vindas e Despedida</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .result.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+
+        .steps {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .steps h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .steps ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .steps li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔍 Diagnóstico - Boas-Vindas e Despedida</h1>
+        <p class="subtitle">Teste o sistema de mensagens automáticas para grupos</p>
+
+        <div class="steps">
+            <h3>📋 Como usar este diagnóstico:</h3>
+            <ol>
+                <li>Configure uma mensagem de boas-vindas ou despedida no sistema</li>
+                <li>Preencha os campos abaixo com os dados do grupo e membro</li>
+                <li>Clique em "Testar Entrada" ou "Testar Saída"</li>
+                <li>Verifique se a mensagem foi enviada com sucesso</li>
+                <li>Se houver erro, leia a mensagem de erro para identificar o problema</li>
+            </ol>
+        </div>
+
+        <!-- Teste de Entrada -->
+        <div class="section">
+            <h2>👋 Teste de Entrada (Novo Membro)</h2>
+
+            <div class="form-group">
+                <label>ID do Grupo (com @g.us)</label>
+                <input type="text" id="grupoIdEntrada" placeholder="120363123456789@g.us">
+            </div>
+
+            <div class="form-group">
+                <label>Número do Membro (com DDI)</label>
+                <input type="text" id="membroNumeroEntrada" placeholder="5511999999999">
+            </div>
+
+            <div class="form-group">
+                <label>Nome do Membro</label>
+                <input type="text" id="membroNomeEntrada" placeholder="João Silva">
+            </div>
+
+            <button onclick="testarEntrada()">🚀 Testar Entrada</button>
+            <div id="resultadoEntrada"></div>
+        </div>
+
+        <!-- Teste de Saída -->
+        <div class="section">
+            <h2>🚪 Teste de Saída (Membro Saiu)</h2>
+
+            <div class="form-group">
+                <label>ID do Grupo (com @g.us)</label>
+                <input type="text" id="grupoIdSaida" placeholder="120363123456789@g.us">
+            </div>
+
+            <div class="form-group">
+                <label>Número do Membro (com DDI)</label>
+                <input type="text" id="membroNumeroSaida" placeholder="5511999999999">
+            </div>
+
+            <div class="form-group">
+                <label>Nome do Membro</label>
+                <input type="text" id="membroNomeSaida" placeholder="João Silva">
+            </div>
+
+            <button onclick="testarSaida()">🚀 Testar Saída</button>
+            <div id="resultadoSaida"></div>
+        </div>
+
+        <!-- Verificar Status do Backend -->
+        <div class="section">
+            <h2>🔌 Verificar Status do Backend</h2>
+            <button onclick="verificarStatus()">🔍 Verificar Status</button>
+            <div id="resultadoStatus"></div>
+        </div>
+    </div>
+
+    <script>
+        const BACKEND_URL = 'http://localhost:3001';
+
+        async function testarEntrada() {
+            const grupoId = document.getElementById('grupoIdEntrada').value;
+            const membroNumero = document.getElementById('membroNumeroEntrada').value;
+            const membroNome = document.getElementById('membroNomeEntrada').value;
+
+            if (!grupoId || !membroNumero) {
+                mostrarResultado('resultadoEntrada', 'Preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+
+            mostrarResultado('resultadoEntrada', 'Enviando requisição...', 'info');
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/webhook/novo-membro`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        event: 'group.participant.add',
+                        groupId: grupoId,
+                        memberNumber: membroNumero,
+                        memberName: membroNome || 'Novo Membro'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    mostrarResultado('resultadoEntrada',
+                        `✅ Sucesso!\n\n${JSON.stringify(data, null, 2)}\n\nVerifique se a mensagem foi enviada para o número ${membroNumero}`,
+                        'success'
+                    );
+                } else {
+                    mostrarResultado('resultadoEntrada',
+                        `❌ Erro ${response.status}\n\n${JSON.stringify(data, null, 2)}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                mostrarResultado('resultadoEntrada',
+                    `❌ Erro de conexão:\n\n${error.message}\n\nVerifique se o backend está rodando em ${BACKEND_URL}`,
+                    'error'
+                );
+            }
+        }
+
+        async function testarSaida() {
+            const grupoId = document.getElementById('grupoIdSaida').value;
+            const membroNumero = document.getElementById('membroNumeroSaida').value;
+            const membroNome = document.getElementById('membroNomeSaida').value;
+
+            if (!grupoId || !membroNumero) {
+                mostrarResultado('resultadoSaida', 'Preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+
+            mostrarResultado('resultadoSaida', 'Enviando requisição...', 'info');
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/webhook/novo-membro`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        event: 'group.participant.remove',
+                        groupId: grupoId,
+                        memberNumber: membroNumero,
+                        memberName: membroNome || 'Membro'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    mostrarResultado('resultadoSaida',
+                        `✅ Sucesso!\n\n${JSON.stringify(data, null, 2)}\n\nVerifique se a mensagem foi enviada para o número ${membroNumero}`,
+                        'success'
+                    );
+                } else {
+                    mostrarResultado('resultadoSaida',
+                        `❌ Erro ${response.status}\n\n${JSON.stringify(data, null, 2)}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                mostrarResultado('resultadoSaida',
+                    `❌ Erro de conexão:\n\n${error.message}\n\nVerifique se o backend está rodando em ${BACKEND_URL}`,
+                    'error'
+                );
+            }
+        }
+
+        async function verificarStatus() {
+            mostrarResultado('resultadoStatus', 'Verificando...', 'info');
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/status`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    mostrarResultado('resultadoStatus',
+                        `✅ Backend está online!\n\n${JSON.stringify(data, null, 2)}`,
+                        'success'
+                    );
+                } else {
+                    mostrarResultado('resultadoStatus',
+                        `⚠️ Backend respondeu com erro ${response.status}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                mostrarResultado('resultadoStatus',
+                    `❌ Backend não está acessível:\n\n${error.message}\n\nVerifique se está rodando em ${BACKEND_URL}`,
+                    'error'
+                );
+            }
+        }
+
+        function mostrarResultado(elementId, mensagem, tipo) {
+            const elemento = document.getElementById(elementId);
+            elemento.textContent = mensagem;
+            elemento.className = `result ${tipo}`;
+        }
+    </script>
+</body>
+
+</html>

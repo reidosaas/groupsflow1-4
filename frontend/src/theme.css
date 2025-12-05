@@ -1,0 +1,291 @@
+/* ============================================
+   TEMA AZUL CLARO COM MODO ESCURO
+   ============================================ */
+
+:root {
+  /* Azul Claro - Tema Principal */
+  --primary: #4A90E2;
+  --primary-dark: #357ABD;
+  --primary-light: #6BA3E8;
+  --secondary: #5DADE2;
+  --accent: #3498DB;
+  
+  /* Cores de Fundo */
+  --bg-main: #F0F8FF;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: linear-gradient(180deg, #4A90E2 0%, #357ABD 100%);
+  --bg-hover: #E3F2FD;
+  
+  /* Texto */
+  --text-primary: #2C3E50;
+  --text-secondary: #7F8C8D;
+  --text-light: rgba(255, 255, 255, 0.9);
+  
+  /* Bordas e Sombras */
+  --border-color: #D6EAF8;
+  --shadow: 0 2px 8px rgba(74, 144, 226, 0.1);
+  --shadow-hover: 0 4px 16px rgba(74, 144, 226, 0.2);
+}
+
+/* Modo Escuro */
+[data-theme="dark"] {
+  /* Azul Escuro */
+  --primary: #5DADE2;
+  --primary-dark: #3498DB;
+  --primary-light: #85C1E9;
+  --secondary: #3498DB;
+  --accent: #5DADE2;
+  
+  /* Cores de Fundo Escuras */
+  --bg-main: #1A1F2E;
+  --bg-card: #252B3B;
+  --bg-sidebar: linear-gradient(180deg, #2C3E50 0%, #1A252F 100%);
+  --bg-hover: #2C3E50;
+  
+  /* Texto Claro */
+  --text-primary: #ECF0F1;
+  --text-secondary: #BDC3C7;
+  --text-light: rgba(255, 255, 255, 0.9);
+  
+  /* Bordas e Sombras Escuras */
+  --border-color: #34495E;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Transição suave ao trocar tema */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Botão de Toggle de Tema */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: var(--shadow-hover);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Aplicar cores do tema */
+.dashboard {
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+}
+
+.stat-card,
+.action-card,
+.modal-content {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.stat-card:hover,
+.action-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-primary {
+  background: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+/* Modo Escuro - Ajustes Específicos */
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .action-card,
+[data-theme="dark"] .modal-content {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #1A1F2E;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] table {
+  background: var(--bg-card);
+}
+
+[data-theme="dark"] tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+
+/* ============================================
+   MODO ESCURO - TEXTOS BRANCOS
+   ============================================ */
+
+[data-theme="dark"] {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: #ECF0F1;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div,
+[data-theme="dark"] label,
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+  color: #ECF0F1;
+}
+
+[data-theme="dark"] .dashboard-view,
+[data-theme="dark"] .admin-usuarios,
+[data-theme="dark"] .usuarios-table {
+  color: #ECF0F1;
+}
+
+[data-theme="dark"] table thead th {
+  color: #ECF0F1;
+  background: #2C3E50;
+}
+
+[data-theme="dark"] table tbody td {
+  color: #ECF0F1;
+}
+
+[data-theme="dark"] .stat-value,
+[data-theme="dark"] .stat-content h4 {
+  color: #ECF0F1;
+}
+
+[data-theme="dark"] .action-title,
+[data-theme="dark"] .action-desc {
+  color: #ECF0F1;
+}
+
+/* Badges no modo escuro */
+[data-theme="dark"] .badge-role,
+[data-theme="dark"] .badge-status,
+[data-theme="dark"] .badge-expiration {
+  color: #1A1F2E;
+  font-weight: 600;
+}
+
+/* Inputs no modo escuro */
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #7F8C8D;
+}
+
+/* Botões no modo escuro */
+[data-theme="dark"] button {
+  color: white;
+}
+
+[data-theme="dark"] .btn-secondary {
+  color: #ECF0F1;
+}
+
+/* Cards no modo escuro */
+[data-theme="dark"] .stat-card {
+  background: #252B3B;
+  border-color: #34495E;
+}
+
+[data-theme="dark"] .action-card {
+  background: #252B3B;
+  border-color: #34495E;
+}
+
+/* Modal no modo escuro */
+[data-theme="dark"] .modal-content {
+  background: #252B3B;
+  color: #ECF0F1;
+}
+
+[data-theme="dark"] .modal-header h2 {
+  color: #ECF0F1;
+}
+
+/* Tabela no modo escuro */
+[data-theme="dark"] .usuarios-table table {
+  background: #252B3B;
+}
+
+[data-theme="dark"] tbody tr {
+  border-bottom: 1px solid #34495E;
+}
+
+[data-theme="dark"] tbody tr:hover {
+  background: #2C3E50;
+}
+
+/* Stats cards no modo escuro */
+[data-theme="dark"] .stats-grid .stat-card {
+  background: #252B3B;
+}
+
+/* Sidebar no modo escuro - manter texto branco */
+[data-theme="dark"] .sidebar {
+  color: white;
+}
+
+[data-theme="dark"] .sidebar-nav button {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .sidebar-nav button:hover {
+  color: white;
+}
+
+/* Empty state no modo escuro */
+[data-theme="dark"] .empty-state p {
+  color: #BDC3C7;
+}
+
+/* Loading state no modo escuro */
+[data-theme="dark"] .loading-state p {
+  color: #BDC3C7;
+}
+
+/* Garantir contraste em todos os elementos */
+[data-theme="dark"] * {
+  color: inherit;
+}
+
+[data-theme="dark"] .dashboard-view * {
+  color: #ECF0F1;
+}

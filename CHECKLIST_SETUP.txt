@@ -1,0 +1,140 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   📚 CHECKLIST: Setup da Biblioteca de Imagens              ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ ☐ PASSO 1: Acessar Supabase                                 │
+└──────────────────────────────────────────────────────────────┘
+
+  ☐ Abrir https://supabase.com
+  ☐ Fazer login
+  ☐ Selecionar projeto correto
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ☐ PASSO 2: Criar Bucket                                     │
+└──────────────────────────────────────────────────────────────┘
+
+  ☐ Ir em Storage (menu lateral)
+  ☐ Clicar em [+ New bucket]
+  ☐ Nome: mensagens-imagens
+  ☐ Marcar: ☑ Public bucket
+  ☐ File size limit: 5242880
+  ☐ Clicar em [Create bucket]
+  ☐ Verificar se aparece na lista
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ☐ PASSO 3: Executar SQL                                     │
+└──────────────────────────────────────────────────────────────┘
+
+  ☐ Ir em SQL Editor (menu lateral)
+  ☐ Clicar em [+ New query]
+  ☐ Abrir: frontend/supabase_storage_setup.sql
+  ☐ Copiar TODO o conteúdo
+  ☐ Colar no SQL Editor
+  ☐ Clicar em [Run]
+  ☐ Ver mensagem: ✅ Success
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ☐ PASSO 4: Verificar                                        │
+└──────────────────────────────────────────────────────────────┘
+
+  ☐ Database → Tables → Ver "imagens_biblioteca"
+  ☐ Storage → mensagens-imagens → Policies → Ver 3 políticas
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ☐ PASSO 5: Testar Upload                                    │
+└──────────────────────────────────────────────────────────────┘
+
+  ☐ Voltar para http://localhost:3000
+  ☐ Recarregar (F5)
+  ☐ Ir em: 🖼️ Biblioteca de Imagens
+  ☐ Clicar em [📁 Escolher Imagem]
+  ☐ Selecionar uma imagem
+  ☐ Preencher nome e descrição
+  ☐ Clicar em [📤 Enviar Imagem]
+  ☐ Ver mensagem: ✅ Imagem enviada com sucesso!
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ☐ PASSO 6: Testar Envio                                     │
+└──────────────────────────────────────────────────────────────┘
+
+  ☐ Ir em: 📸 Enviar Imagens
+  ☐ Clicar em [🔍 Buscar Grupos]
+  ☐ Selecionar grupos
+  ☐ Clicar em [🖼️ Selecionar Imagem]
+  ☐ Escolher imagem
+  ☐ Digitar legenda
+  ☐ Clicar em [📤 Enviar]
+  ☐ Ver mensagem: ✅ Envio concluído!
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   ✅ TUDO PRONTO!                                            ║
+║                                                              ║
+║   Agora você pode:                                           ║
+║   • Fazer upload de imagens                                  ║
+║   • Gerenciar sua biblioteca                                 ║
+║   • Enviar para grupos                                       ║
+║   • Mencionar todos                                          ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════
+DICAS IMPORTANTES
+═══════════════════════════════════════════════════════════════
+
+💡 Nome do bucket: mensagens-imagens (com hífen, não underscore)
+💡 Bucket DEVE ser público
+💡 Tamanho máximo: 5MB por imagem
+💡 Formatos aceitos: JPG, PNG, GIF
+💡 Execute TODO o SQL de uma vez
+
+
+═══════════════════════════════════════════════════════════════
+PROBLEMAS COMUNS
+═══════════════════════════════════════════════════════════════
+
+❌ "Bucket not found"
+   → Crie o bucket no PASSO 2
+
+❌ "Permission denied"
+   → Execute o SQL no PASSO 3
+
+❌ "Invalid file type"
+   → Use apenas JPG, PNG ou GIF
+
+❌ Upload não funciona
+   → Faça logout e login novamente
+
+
+═══════════════════════════════════════════════════════════════
+ARQUIVOS IMPORTANTES
+═══════════════════════════════════════════════════════════════
+
+📄 frontend/supabase_storage_setup.sql
+   → SQL para executar no Supabase
+
+📄 SETUP_BIBLIOTECA_PASSO_A_PASSO.md
+   → Guia detalhado com screenshots
+
+📄 CRIAR_BUCKET_SUPABASE.md
+   → Instruções específicas do bucket
+
+📄 GUIA_ENVIO_IMAGENS.md
+   → Documentação completa
+
+
+═══════════════════════════════════════════════════════════════
+
+Siga os passos na ordem e marque cada item conforme completa!
+
+Boa sorte! 🚀

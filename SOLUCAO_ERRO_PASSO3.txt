@@ -1,0 +1,169 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   🔧 SOLUÇÃO DO ERRO NO PASSO 3                             ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+❌ ERRO QUE VOCÊ TEVE:
+────────────────────────────────────────────────────────────────
+ERROR: 42601: syntax error at or near "1."
+LINE 1: Supabase → Storage → New bucket
+
+
+✅ SOLUÇÃO: Use o SQL Simplificado
+────────────────────────────────────────────────────────────────
+
+┌──────────────────────────────────────────────────────────────┐
+│ NOVO PASSO 3: Executar SQL Simplificado                     │
+└──────────────────────────────────────────────────────────────┘
+
+1. No Supabase SQL Editor, DELETE todo o conteúdo
+
+2. Abra o arquivo:
+   frontend/supabase_storage_setup_simples.sql
+   
+3. Copie TODO o conteúdo (Ctrl+A, Ctrl+C)
+
+4. Cole no SQL Editor (Ctrl+V)
+
+5. Clique em [Run]
+
+6. Deve aparecer:
+   ✅ "Tabela criada com sucesso!"
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ NOVO PASSO 4: Configurar Políticas Manualmente              │
+└──────────────────────────────────────────────────────────────┘
+
+Agora vamos criar 3 políticas via interface:
+
+
+═══════════════════════════════════════════════════════════════
+POLÍTICA 1: Upload
+═══════════════════════════════════════════════════════════════
+
+1. Storage → mensagens-imagens → Policies → [New Policy]
+
+2. Escolha: "For full customization"
+
+3. Preencha:
+   ┌────────────────────────────────────────┐
+   │ Policy name:                           │
+   │ Usuários podem fazer upload            │
+   │                                        │
+   │ Allowed operation:                     │
+   │ ☑ INSERT                               │
+   │                                        │
+   │ Target roles:                          │
+   │ authenticated                          │
+   │                                        │
+   │ USING expression:                      │
+   │ bucket_id = 'mensagens-imagens'        │
+   │                                        │
+   │ WITH CHECK expression:                 │
+   │ bucket_id = 'mensagens-imagens'        │
+   └────────────────────────────────────────┘
+
+4. [Review] → [Save policy]
+
+
+═══════════════════════════════════════════════════════════════
+POLÍTICA 2: Leitura
+═══════════════════════════════════════════════════════════════
+
+1. [New Policy] → "For full customization"
+
+2. Preencha:
+   ┌────────────────────────────────────────┐
+   │ Policy name:                           │
+   │ Todos podem ver imagens                │
+   │                                        │
+   │ Allowed operation:                     │
+   │ ☑ SELECT                               │
+   │                                        │
+   │ Target roles:                          │
+   │ public                                 │
+   │                                        │
+   │ USING expression:                      │
+   │ bucket_id = 'mensagens-imagens'        │
+   └────────────────────────────────────────┘
+
+3. [Review] → [Save policy]
+
+
+═══════════════════════════════════════════════════════════════
+POLÍTICA 3: Deletar
+═══════════════════════════════════════════════════════════════
+
+1. [New Policy] → "For full customization"
+
+2. Preencha:
+   ┌────────────────────────────────────────┐
+   │ Policy name:                           │
+   │ Usuários podem deletar suas imagens    │
+   │                                        │
+   │ Allowed operation:                     │
+   │ ☑ DELETE                               │
+   │                                        │
+   │ Target roles:                          │
+   │ authenticated                          │
+   │                                        │
+   │ USING expression:                      │
+   │ bucket_id = 'mensagens-imagens'        │
+   └────────────────────────────────────────┘
+
+3. [Review] → [Save policy]
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ✅ VERIFICAR                                                 │
+└──────────────────────────────────────────────────────────────┘
+
+Você deve ver 3 políticas criadas:
+
+Storage → mensagens-imagens → Policies:
+  ✅ Usuários podem fazer upload (INSERT)
+  ✅ Todos podem ver imagens (SELECT)
+  ✅ Usuários podem deletar suas imagens (DELETE)
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🧪 TESTAR                                                    │
+└──────────────────────────────────────────────────────────────┘
+
+1. Volte para: http://localhost:3000
+2. Recarregue (F5)
+3. Vá em: 🖼️ Biblioteca de Imagens
+4. Tente fazer upload
+5. Deve funcionar! ✅
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   📋 RESUMO                                                  ║
+║                                                              ║
+║   1. Execute: supabase_storage_setup_simples.sql            ║
+║   2. Crie 3 políticas manualmente no Storage                ║
+║   3. Teste o upload                                          ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════
+ARQUIVOS IMPORTANTES
+═══════════════════════════════════════════════════════════════
+
+✅ frontend/supabase_storage_setup_simples.sql
+   → Use ESTE arquivo (não o antigo)
+
+✅ CONFIGURAR_STORAGE_MANUAL.md
+   → Guia detalhado das políticas
+
+✅ SOLUCAO_ERRO_PASSO3.txt
+   → Este arquivo
+
+
+═══════════════════════════════════════════════════════════════
+
+Siga os passos acima e vai funcionar! 🚀

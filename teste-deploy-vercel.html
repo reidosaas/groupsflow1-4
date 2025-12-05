@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Deploy Vercel - API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .result pre {
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+
+        .info {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .info strong {
+            color: #1976D2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge.online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🚀 Teste de Deploy - Vercel</h1>
+            <p style="color: #666; margin-bottom: 20px;">
+                Use esta página para testar as APIs após o deploy na Vercel
+            </p>
+
+            <div class="info">
+                <strong>📝 Instruções:</strong><br>
+                1. Substitua a URL base abaixo pela URL do seu deploy na Vercel<br>
+                2. Teste cada endpoint para verificar se está funcionando<br>
+                3. Verifique os logs na Vercel para debug
+            </div>
+
+            <div class="input-group">
+                <label for="baseUrl">URL Base da Vercel</label>
+                <input type="text" id="baseUrl" placeholder="https://seu-projeto.vercel.app"
+                    value="http://localhost:3001">
+            </div>
+        </div>
+
+        <!-- Teste 1: Status -->
+        <div class="card">
+            <h2>1️⃣ Verificar Status da API</h2>
+            <p style="color: #666; margin-bottom: 15px;">
+                Verifica se a API está online e se as variáveis de ambiente estão configuradas
+            </p>
+            <button onclick="testarStatus()">Testar Status</button>
+            <div id="resultStatus" class="result"></div>
+        </div>
+
+        <!-- Teste 2: Webhook Test -->
+        <div class="card">
+            <h2>2️⃣ Testar Webhook de Boas-Vindas</h2>
+            <p style="color: #666; margin-bottom: 15px;">
+                Envia uma mensagem de teste para um grupo
+            </p>
+
+            <div class="input-group">
+                <label for="grupoId">ID do Grupo (com @g.us)</label>
+                <input type="text" id="grupoId" placeholder="5511999999999@g.us">
+            </div>
+
+            <div class="input-group">
+                <label for="membroNumero">Número do Membro</label>
+                <input type="text" id="membroNumero" placeholder="5511888888888">
+            </div>
+
+            <div class="input-group">
+                <label for="membroNome">Nome do Membro</label>
+                <input type="text" id="membroNome" placeholder="João Silva" value="Teste Deploy">
+            </div>
+
+            <button onclick="testarWebhook()">Enviar Teste</button>
+            <div id="resultWebhook" class="result"></div>
+        </div>
+
+        <!-- Teste 3: Webhook Novo Membro -->
+        <div class="card">
+            <h2>3️⃣ Testar Webhook Completo (Entrada/Saída)</h2>
+            <p style="color: #666; margin-bottom: 15px;">
+                Simula evento de entrada ou saída de membro
+            </p>
+
+            <div class="input-group">
+                <label for="eventType">Tipo de Evento</label>
+                <select id="eventType" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px;">
+                    <option value="group.participant.add">Entrada (group.participant.add)</option>
+                    <option value="group.participant.remove">Saída (group.participant.remove)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="grupoId2">ID do Grupo</label>
+                <input type="text" id="grupoId2" placeholder="5511999999999@g.us">
+            </div>
+
+            <div class="input-group">
+                <label for="membroNumero2">Número do Membro</label>
+                <input type="text" id="membroNumero2" placeholder="5511888888888">
+            </div>
+
+            <div class="input-group">
+                <label for="membroNome2">Nome do Membro</label>
+                <input type="text" id="membroNome2" placeholder="João Silva" value="Teste Webhook">
+            </div>
+
+            <button onclick="testarWebhookCompleto()">Enviar Webhook</button>
+            <div id="resultWebhookCompleto" class="result"></div>
+        </div>
+
+        <!-- Teste 4: Cron -->
+        <div class="card">
+            <h2>4️⃣ Testar Processamento de Agendamentos</h2>
+            <p style="color: #666; margin-bottom: 15px;">
+                Executa manualmente o processamento de agendamentos (normalmente executado via cron)
+            </p>
+            <button onclick="testarCron()">Processar Agendamentos</button>
+            <div id="resultCron" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function getBaseUrl() {
+            return document.getElementById('baseUrl').value.trim();
+        }
+
+        function showResult(elementId, success, message, data = null) {
+            const element = document.getElementById(elementId);
+            element.className = 'result ' + (success ? 'success' : 'error');
+            element.style.display = 'block';
+
+            let html = `<strong>${success ? '✅ Sucesso!' : '❌ Erro!'}</strong><br>${message}`;
+
+            if (data) {
+                html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            }
+
+            element.innerHTML = html;
+        }
+
+        async function testarStatus() {
+            const baseUrl = getBaseUrl();
+            const resultId = 'resultStatus';
+
+            try {
+                const response = await fetch(`${baseUrl}/api/status`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(resultId, true, 'API está online!', data);
+                } else {
+                    showResult(resultId, false, 'API retornou erro', data);
+                }
+            } catch (error) {
+                showResult(resultId, false, `Erro ao conectar: ${error.message}`);
+            }
+        }
+
+        async function testarWebhook() {
+            const baseUrl = getBaseUrl();
+            const resultId = 'resultWebhook';
+
+            const grupoId = document.getElementById('grupoId').value.trim();
+            const membroNumero = document.getElementById('membroNumero').value.trim();
+            const membroNome = document.getElementById('membroNome').value.trim();
+
+            if (!grupoId || !membroNumero) {
+                showResult(resultId, false, 'Preencha todos os campos obrigatórios');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${baseUrl}/api/webhook-test`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        grupoId,
+                        membroNumero,
+                        membroNome
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(resultId, true, 'Webhook de teste executado!', data);
+                } else {
+                    showResult(resultId, false, 'Webhook retornou erro', data);
+                }
+            } catch (error) {
+                showResult(resultId, false, `Erro ao enviar: ${error.message}`);
+            }
+        }
+
+        async function testarWebhookCompleto() {
+            const baseUrl = getBaseUrl();
+            const resultId = 'resultWebhookCompleto';
+
+            const eventType = document.getElementById('eventType').value;
+            const grupoId = document.getElementById('grupoId2').value.trim();
+            const membroNumero = document.getElementById('membroNumero2').value.trim();
+            const membroNome = document.getElementById('membroNome2').value.trim();
+
+            if (!grupoId || !membroNumero) {
+                showResult(resultId, false, 'Preencha todos os campos obrigatórios');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${baseUrl}/api/webhook-novo-membro`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        event: eventType,
+                        groupId: grupoId,
+                        memberNumber: membroNumero,
+                        memberName: membroNome
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(resultId, true, 'Webhook processado!', data);
+                } else {
+                    showResult(resultId, false, 'Webhook retornou erro', data);
+                }
+            } catch (error) {
+                showResult(resultId, false, `Erro ao enviar: ${error.message}`);
+            }
+        }
+
+        async function testarCron() {
+            const baseUrl = getBaseUrl();
+            const resultId = 'resultCron';
+
+            try {
+                const response = await fetch(`${baseUrl}/api/cron-agendamentos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(resultId, true, 'Agendamentos processados!', data);
+                } else {
+                    showResult(resultId, false, 'Cron retornou erro', data);
+                }
+            } catch (error) {
+                showResult(resultId, false, `Erro ao executar: ${error.message}`);
+            }
+        }
+
+        // Testar status automaticamente ao carregar
+        window.addEventListener('load', () => {
+            setTimeout(testarStatus, 500);
+        });
+    </script>
+</body>
+
+</html>

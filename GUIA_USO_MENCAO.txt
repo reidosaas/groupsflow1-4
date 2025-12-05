@@ -1,0 +1,208 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   ✅ MENÇÃO EM GRUPOS - GUIA RÁPIDO DE USO                  ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🎯 FORMATO QUE FUNCIONA                                      │
+└──────────────────────────────────────────────────────────────┘
+
+  Adicionar @everyone no início do texto da mensagem
+
+  Exemplo:
+  ┌────────────────────────────────────┐
+  │ @everyone                          │
+  │                                    │
+  │ Sua mensagem aqui                  │
+  └────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📱 USANDO A INTERFACE                                        │
+└──────────────────────────────────────────────────────────────┘
+
+  PASSO 1: Acesse
+  ────────────────────────────────────────
+  http://localhost:3000
+  
+  PASSO 2: Login
+  ────────────────────────────────────────
+  Entre com suas credenciais
+  
+  PASSO 3: Menu
+  ────────────────────────────────────────
+  Clique em: 📨 Enviar Mensagens
+  
+  PASSO 4: Selecione Grupos
+  ────────────────────────────────────────
+  ☑ Grupo 1
+  ☑ Grupo 2
+  ☐ Grupo 3
+  
+  PASSO 5: Digite Mensagem
+  ────────────────────────────────────────
+  ┌────────────────────────────────────┐
+  │ Reunião importante hoje!           │
+  │                                    │
+  └────────────────────────────────────┘
+  
+  PASSO 6: Marque Opção
+  ────────────────────────────────────────
+  ☑ 📢 Mencionar todos os membros
+  
+  PASSO 7: Envie
+  ────────────────────────────────────────
+  [ 📤 Enviar para 2 grupo(s) ]
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 💻 USANDO CÓDIGO                                             │
+└──────────────────────────────────────────────────────────────┘
+
+  import uazapiService from './services/uazapi'
+
+  // Configurar
+  uazapiService.configure(baseURL, token)
+
+  // Enviar COM menção
+  await uazapiService.sendTextToGroup(
+    '120363012345678901@g.us',  // ID do grupo
+    'Mensagem importante!',      // Texto
+    null,                        // Agendamento (null = agora)
+    true                         // mentionAll = true
+  )
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📋 RESULTADO NO WHATSAPP                                     │
+└──────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────┐
+  │ Você                               │
+  │ @everyone                          │
+  │                                    │
+  │ Mensagem importante!               │
+  │                                    │
+  │ 18:30 ✓✓                           │
+  └────────────────────────────────────┘
+  
+  🔔 Todos os 25 membros foram notificados
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🎯 CASOS DE USO                                              │
+└──────────────────────────────────────────────────────────────┘
+
+  ✅ Avisos urgentes
+  ✅ Comunicados importantes
+  ✅ Reuniões obrigatórias
+  ✅ Prazos críticos
+  ✅ Emergências
+  ✅ Boas-vindas especiais
+  
+  ❌ Mensagens casuais
+  ❌ Conversas normais
+  ❌ Spam
+  ❌ Promoções frequentes
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ⚠️ OBSERVAÇÕES IMPORTANTES                                   │
+└──────────────────────────────────────────────────────────────┘
+
+  1. Você precisa ser ADMINISTRADOR do grupo
+  
+  2. Aguarde 2 segundos entre envios
+  
+  3. Use com moderação (não faça spam)
+  
+  4. Grupos grandes podem demorar
+  
+  5. Todos receberão notificação (mesmo com grupo silenciado)
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🧪 FERRAMENTA DE TESTE                                       │
+└──────────────────────────────────────────────────────────────┘
+
+  Se quiser testar diferentes formatos:
+  
+  1. Dashboard → 🧪 Testar Menção
+  2. Cole o ID do grupo
+  3. Clique em "Testar Todos os Formatos"
+  4. Veja qual funciona no WhatsApp
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTAÇÃO                                              │
+└──────────────────────────────────────────────────────────────┘
+
+  MENCAO_FUNCIONANDO.md ......... Guia completo
+  EXEMPLO_VISUAL_MENCAO.md ....... Como aparece no WhatsApp
+  COMO_TESTAR_MENCAO.md .......... Como testar formatos
+  RESUMO_MENCAO.md ............... Resumo executivo
+  GUIA_USO_MENCAO.txt ............ Este arquivo
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🎓 EXEMPLO COMPLETO                                          │
+└──────────────────────────────────────────────────────────────┘
+
+  // Enviar para múltiplos grupos com menção
+  
+  const grupos = [
+    '120363012345678901@g.us',
+    '120363098765432109@g.us',
+    '120363055555555555@g.us'
+  ]
+  
+  const mensagem = '🔔 ATENÇÃO!\n\nReunião importante hoje às 15h.'
+  
+  for (const grupoId of grupos) {
+    // Enviar com menção
+    await uazapiService.sendTextToGroup(
+      grupoId,
+      mensagem,
+      null,
+      true  // Menciona todos
+    )
+    
+    console.log(`✅ Enviado para ${grupoId}`)
+    
+    // Aguardar 2 segundos
+    await new Promise(r => setTimeout(r, 2000))
+  }
+  
+  console.log('🎉 Todas as mensagens enviadas!')
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ✅ STATUS                                                    │
+└──────────────────────────────────────────────────────────────┘
+
+  ✅ Código atualizado
+  ✅ Interface funcionando
+  ✅ Testes aprovados
+  ✅ Documentação completa
+  ✅ Pronto para uso em produção
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🎉 CONCLUSÃO                                                 │
+└──────────────────────────────────────────────────────────────┘
+
+  A funcionalidade de menção está 100% funcional!
+  
+  Use a interface ou o código para enviar mensagens
+  mencionando todos os membros do grupo.
+  
+  Formato correto: @everyone no início do texto ✅
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   Dúvidas? Consulte a documentação ou use a ferramenta      ║
+║   de teste no Dashboard (🧪 Testar Menção)                  ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝

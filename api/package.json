@@ -1,0 +1,10 @@
+{
+    "name": "api-functions",
+    "version": "1.0.0",
+    "type": "module",
+    "dependencies": {
+        "@supabase/supabase-js": "^2.39.0",
+        "axios": "^1.6.0",
+        "dotenv": "^17.2.3"
+    }
+}
